@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zeus's thumbnail</title>
+<meta name="claude:search" content="An interactive creation animation drawn like a Greek black-figure vase. Zeus commands MAKE IT BE, then steps forward and the viewer drags his thumb, whose nail is the letter D, to push I into O. The O opens into a universe and the thumbnail stays behind, leaving Zeus to wonder whether he is now inside what he made, while a vast shadow passes over him.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Alegreya+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1c1411;--ink:#f3e3c0;--clay:#cf6f33;--k:#1c1411;--cream:#f4e2bb;--gold:#f6c64a;--mute:#cdb38f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:auto;padding:18px max(16px,env(safe-area-inset-left,0px)) 40px}
+h1{font:900 clamp(32px,6vw,50px)/1.05 Cinzel,Georgia,serif;margin:6px 0 4px;letter-spacing:.02em}
+.sub{margin:0 0 14px;color:var(--mute)}
+svg#st{display:block;width:100%;height:auto;max-height:72vh;border-radius:6px;touch-action:none;user-select:none;-webkit-user-select:none}
+#cap{font:700 clamp(20px,4.2vw,30px)/1.15 Cinzel,Georgia,serif;min-height:2.4em;margin:14px 0 4px;text-align:center}
+#status{color:var(--mute);text-align:center;min-height:1.6em;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:700 16px "Alegreya Sans",sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--cream);background:transparent;color:var(--ink);cursor:pointer}
+button.pri{background:var(--clay);border-color:var(--clay);color:var(--k)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label.tog{display:flex;gap:8px;align-items:center;min-height:44px}
+.tog input{width:20px;height:20px;accent-color:var(--clay)}
+input[type=range]{width:100%;accent-color:var(--clay);margin:14px 0 6px;height:30px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.steps button{font-size:15px;padding:8px 6px;border-width:1px;border-color:#5a4434}
+.steps button.on{background:var(--cream);color:var(--k);border-color:var(--cream)}
+.note{color:var(--mute);font-size:15px;margin-top:22px;border-top:3px solid var(--clay);padding-top:14px}
+@media(max-width:560px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.k{fill:var(--k)} .c{fill:var(--cream)} .sk{stroke:var(--k)} .inc{fill:none;stroke:var(--cream);stroke-width:2;stroke-linecap:round}
+#st.night{--k:#f4e2bb} #st.night .inc.flip{stroke:#1c1411}
+#hint{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){#hint{animation:none}}
+</style></head><body><main>
+<h1>Zeus's thumbnail</h1>
+<p class="sub">Zeus commands MAKE IT BE. This time his own thumbnail is the D. Drag his thumb to push I into O.</p>
+
+<svg id="st" viewBox="0 0 800 640" role="img" aria-label="Zeus steps forward so that his thumbnail, shaped like a D, pushes I into O">
+<defs>
+ <pattern id="mea" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 20H20V4H6V15H14V9" fill="none" stroke="#f4e2bb" stroke-width="2.4"/></pattern>
+ <clipPath id="hole"><circle id="holeC" cx="640" cy="385" r="0"/></clipPath>
+ <radialGradient id="sky" cx="70%" cy="70%" r="80%"><stop offset="0" stop-color="#2b1d2a"/><stop offset="1" stop-color="#0d0a12"/></radialGradient>
+</defs>
+<rect width="800" height="640" fill="#cf6f33"/>
+<g id="cosmos" clip-path="url(#hole)"><rect width="800" height="640" fill="url(#sky)"/><g id="stars"></g><g id="print"></g>
+ <g id="tiny" opacity="0"><use href="#zeusBody" transform="translate(668,236) scale(.3)"/></g>
+</g>
+<path id="shadow" d="M-14-25H0A25 25 0 0 1 0 25H-14Z" fill="#000" opacity="0" pointer-events="none"/>
+<rect id="flash" width="800" height="640" fill="#fff6dc" opacity="0" pointer-events="none"/>
+<rect width="800" height="24" fill="#1c1411"/><rect y="2" width="800" height="22" fill="url(#mea)" opacity=".85"/>
+<rect y="604" width="800" height="36" fill="#1c1411"/><rect y="610" width="800" height="24" fill="url(#mea)" opacity=".85"/>
+
+<!-- Zeus, black-figure style -->
+<g id="Z" transform="translate(-46,265)">
+<g id="zeusBody">
+ <path class="k" d="M98 96H150Q160 180 177 330H80Q88 200 98 96Z"/>
+ <path class="inc flip" d="M112 128Q106 230 100 322M127 128Q129 230 131 322M142 128Q151 230 160 322M84 306H173M83 314H174"/>
+ <path class="k" d="M98 328h32v7h-36zM142 328h40v7h-42z"/>
+ <rect class="k" x="116" y="78" width="18" height="22"/>
+ <path class="k" d="M106 54Q93 86 99 108L120 98Z"/>
+ <circle class="k" cx="128" cy="62" r="22"/>
+ <path class="k" d="M147 56l9 9-9 3zM132 72Q150 72 153 80L140 120Q125 102 117 80Z"/>
+ <path class="inc flip" d="M134 84Q140 96 139 110M126 84Q131 98 135 112"/>
+ <ellipse class="c" cx="139" cy="58" rx="4.5" ry="2.2"/><circle class="k" cx="140" cy="58" r="1.4"/>
+ <path class="inc flip" d="M107 52Q126 36 148 47" stroke-width="3"/><g id="wreath"></g>
+ <g id="arm">
+  <path class="sk" d="M104 100L70 30" stroke-width="13" stroke-linecap="round" fill="none"/>
+  <g transform="translate(68,26) rotate(-28)">
+   <path d="M-42 0L-13-8-6-2 6-8 13-2 42 0 13 2 6 8-6 2-13 8Z" fill="#f6c64a" stroke="#1c1411" stroke-width="2"/>
+   <path id="spark" d="M42 0l12-9-2 8 12-3M-42 0l-12 9 2-8-12 3" fill="none" stroke="#f6c64a" stroke-width="3" stroke-linejoin="round" opacity="0"/>
+  </g>
+  <circle class="k" cx="68" cy="27" r="9"/>
+ </g>
+</g>
+</g>
+
+<path id="bolt" d="M700 24L630 130 670 145 570 250 610 262 480 352" fill="none" stroke="#f6c64a" stroke-width="9" stroke-linejoin="round" opacity="0"/>
+
+<g font-family="Cinzel,Georgia,serif" font-weight="900" text-anchor="middle">
+ <text id="wM" class="k">MAKE</text><text id="wI" class="k">IT</text><text id="wB" class="k">BE!</text>
+ <text id="ido" x="560" y="170" font-size="60" class="k" opacity="0">I DO!</text>
+ <text id="doi" x="390" y="250" font-size="40" class="k" opacity="0">DO I…?</text>
+</g>
+
+<!-- his arm -->
+<path id="long" class="sk" fill="none" stroke-width="15" stroke-linecap="round"/>
+
+<!-- letters -->
+<g id="O"><circle r="48" fill="none" class="sk" stroke-width="16"/><circle r="48" fill="none" stroke="#f4e2bb" stroke-width="2" opacity=".7"/></g>
+<rect id="I" x="-7" y="-28" width="14" height="56" rx="3" class="k"/>
+<g id="nailLeft" opacity="0"><path d="M-14-25H0A25 25 0 0 1 0 25H-14ZM-6-13V13H0A13 13 0 0 0 0-13Z" fill-rule="evenodd" fill="#f6c64a" stroke="#1c1411" stroke-width="3"/></g>
+
+<!-- Zeus's hand: thumb out, nail = D -->
+<g id="H" style="cursor:grab">
+ <circle id="hint" r="44" fill="none" stroke="#f4e2bb" stroke-width="3" stroke-dasharray="6 10"/>
+ <rect x="-160" y="-50" width="210" height="120" fill="transparent"/>
+ <rect class="k" x="-150" y="-30" width="74" height="84" rx="24"/>
+ <path class="inc flip" d="M-92-14Q-84 0-92 14M-94 20Q-86 34-94 46"/>
+ <path class="k" d="M-92-28H2A28 28 0 0 1 2 28H-92Z"/>
+ <path id="bed" d="M-16-22H0A22 22 0 0 1 0 22H-16Z" fill="none" stroke="#f4e2bb" stroke-width="2" stroke-dasharray="4 4" opacity="0"/>
+ <g id="nail"><path d="M-14-25H0A25 25 0 0 1 0 25H-14ZM-6-13V13H0A13 13 0 0 0 0-13Z" fill-rule="evenodd" fill="#f4e2bb" stroke="#1c1411" stroke-width="3"/></g>
+</g>
+</svg>
+
+<div id="cap" aria-live="polite">Press Play, or drag Zeus's thumb.</div>
+<p id="status">Ready.</p>
+
+<div class="row">
+ <button class="pri" id="play">▶ Play</button>
+ <button id="reset">↺ Reset</button>
+ <label class="tog"><input type="checkbox" id="voice" checked> Spoken cues</label>
+</div>
+<label for="scrub" class="sub" style="display:block;margin-top:10px">Move through the sequence</label>
+<input id="scrub" type="range" min="0" max="100" step="0.1" value="0">
+<div class="steps" id="steps">
+ <button data-p="0">1 · Zeus commands</button><button data-p="22">2 · O passes I</button><button data-p="40">3 · His thumb pushes I</button><button data-p="100">4 · I DO … DO I?</button>
+</div>
+<p class="note">D is make, I is it, O is be. Here the D is Zeus's own thumbnail. When the universe opens, the nail stays behind. Is that him in there? And whose shadow is that? The page doesn't say. Speech uses your browser's voice; on iPhone, tap Play once to switch it on.</p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id), st=$('st');
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let s='';for(let k=0;k<11;k++){const a=Math.PI*(1.1+k*.075),x=128+25*Math.cos(a)*1.05,y=60+25*Math.sin(a);s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="2.2" transform="rotate(${(a*180/Math.PI+90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="#f4e2bb"/>`}
+$('wreath').innerHTML=s;
+const r=n=>{let x=Math.sin(n*9301+49297)*233280;return x-Math.floor(x)};
+$('stars').innerHTML=Array.from({length:140},(_,k)=>`<circle cx="${(r(k)*800).toFixed(0)}" cy="${(r(k+500)*600).toFixed(0)}" r="${(r(k+900)*1.8+.4).toFixed(1)}" fill="${k%7?'#f4e2bb':'#f6c64a'}" opacity="${(r(k+77)*.6+.4).toFixed(2)}"/>`).join('');
+// thumbprint whorl that doubles as a galaxy
+let pr='';for(let k=1;k<=11;k++){const a=k*13,b=k*9;pr+=`<path d="M${640-a} 385A${a} ${b} 0 1 1 ${640+a*.7} ${385+b*.7}" fill="none" stroke="${k%3?'#f6c64a':'#f4e2bb'}" stroke-width="3" stroke-linecap="round" opacity="${(1-k*.05).toFixed(2)}"/>`}
+$('print').innerHTML=pr;
+
+const W={M:$('wM'),I:$('wI'),B:$('wB')}, ins={M:[290,'MAKE'],I:[409,'IT'],B:[503,'BE!']};
+const ROW=385, DIO_P=20+20*(90/250);
+let p=0,playing=false,raf=0,drag=false,uTimer=null,created=false,endT0=0,endRaf=0,said={},back=0;
+
+function speak(t,pitch=.9){if(!$('voice').checked||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.85;u.pitch=pitch;u.lang='en-GB';speechSynthesis.speak(u)}catch(e){}}
+function layout(p){
+ const o=p<20?390:p<40?lerp(390,640,(p-20)/20):640; let d,i;
+ if(p<40){d=300;i=480}else if(p<55){d=lerp(300,448,(p-40)/15);i=480}
+ else if(p<85){i=lerp(480,640,(p-55)/30);d=i-32}else{i=640;d=lerp(608,647,(p-85)/15)}
+ return{o,d,i,z:clamp(p/20)}
+}
+function placeHand(d){
+ $('H').setAttribute('transform',`translate(${d},${ROW})`);
+ const zx=d-346; $('Z').setAttribute('transform',`translate(${zx},265)`);
+ const sx=zx+146,sy=369, wx=d-140,wy=ROW+8;
+ $('long').setAttribute('d',`M${sx} ${sy}Q${(sx+wx)/2} ${wy+22} ${wx} ${wy}`);
+}
+function render(){
+ const L=layout(p),z=L.z;
+ $('O').setAttribute('transform',`translate(${L.o},${ROW})`);
+ $('I').setAttribute('transform',`translate(${L.i},${ROW})`);
+ $('I').style.opacity=p>=100?0:1;
+ placeHand(created?lerp(647,560,back):L.d);
+ $('hint').style.display=(p>=20&&p<100&&!drag)?'':'none';
+ $('arm').setAttribute('transform',`rotate(${200*(1-ease(clamp(z/.3)))} 104 100)`);
+ $('spark').style.opacity=z>=.3&&p<100?1:0;
+ const sk=clamp((z-.3)/.15); $('bolt').style.opacity=sk>0&&sk<1?1-sk:0; $('flash').style.opacity=sk>0&&sk<1?(reduce?.15:.55)*(1-sk):0;
+ const n=Math.floor(clamp((z-.45)/.2)*9), fly=ease(clamp((z-.7)/.3)); let c=0;
+ const tgt={M:L.d-7,I:L.i,B:L.o}, fade=1-clamp((p-58)/6);
+ for(const k of['M','I','B']){const w=W[k],[x0,txt]=ins[k];
+  w.textContent=fly>.5&&k==='B'?'BE':txt.slice(0,clamp(n-c,0,txt.length));c+=txt.length;
+  w.setAttribute('x',lerp(x0,tgt[k],fly));w.setAttribute('y',lerp(240,ROW-70,fly));w.setAttribute('font-size',lerp(50,28,fly));w.style.opacity=fade}
+ $('ido').style.opacity=p>=100&&!(created&&$('doi').style.opacity>0)?1:0;
+ document.querySelectorAll('#steps button').forEach((b,k)=>b.classList.toggle('on',k===(p>=100?3:p>=40?2:p>=20?1:0)));
+ $('scrub').value=p;
+ if(!created){
+  const [cap,sta]=p>=100?['I DO!','His thumb holds I in the centre of O. Hold…']:p>=55?['His thumb pushes I into O','Keep dragging into the centre of O.']:p>=40?["Zeus steps forward",'Zeus steps forward. His thumbnail is the D: drag it to the right.']:p>=DIO_P?['DIO · do I open?','O has passed the little I.']:p>=20?['O approaches I','The command sets O moving.']:z>=.45?['Zeus: “MAKE IT BE!”','Make, it, be.']:['Zeus raises his thunderbolt','Press Play, or drag his thumb.'];
+  $('cap').textContent=cap;$('status').textContent=sta}
+}
+function setP(v,announce=false){
+ const old=p;p=clamp(v,0,100);
+ if(announce){if(old<6&&p>=6&&!said.cmd){said.cmd=1;speak('Make it be!',.55)}if(old<DIO_P&&p>=DIO_P&&!said.dio){said.dio=1;speak('DIO')}}
+ if(p<100)cancelUnion();
+ render();
+ if(p>=100)beginUnion();
+}
+function beginUnion(){if(uTimer||created)return;speak('I do!');uTimer=setTimeout(create,1250)}
+function cancelUnion(){clearTimeout(uTimer);uTimer=null;said.doi=0;if(created){created=false;cancelAnimationFrame(endRaf);resetEnding()}}
+function resetEnding(){back=0;$('holeC').setAttribute('r',0);st.classList.remove('night');$('nail').style.opacity=1;$('nailLeft').style.opacity=0;$('bed').style.opacity=0;$('doi').style.opacity=0;$('tiny').style.opacity=0;$('shadow').style.opacity=0;$('print').removeAttribute('transform')}
+function create(){uTimer=null;if(p<100)return;created=true;endT0=performance.now();cancelAnimationFrame(endRaf);endRaf=requestAnimationFrame(tickEnd)}
+function tickEnd(now){if(!created)return;const t=reduce?9:(now-endT0)/1000;
+ $('holeC').setAttribute('r',(1-(1-clamp(t/2))**3)*1000);st.classList.toggle('night',t>.4);
+ $('print').setAttribute('transform',`rotate(${-40*ease(clamp(t/4))} 640 385)`);
+ const left=t>1.2; $('nail').style.opacity=left?0:1;$('bed').style.opacity=left?.8:0;
+ $('nailLeft').setAttribute('transform',`translate(647,${ROW})`);$('nailLeft').style.opacity=left?1:0;
+ back=ease(clamp((t-1.2)/1.3));
+ $('tiny').style.opacity=clamp((t-4)/1.2);
+ const sh=clamp((t-5.4)/2.2);$('shadow').style.opacity=sh>0?.22*Math.sin(Math.PI*Math.min(1,sh*1.6)):0;$('shadow').setAttribute('transform',`translate(${lerp(-260,330,ease(sh))},-120) scale(14)`);
+ $('doi').style.opacity=clamp((t-2.8)/.6);
+ if(t>=2.8&&!said.doi){said.doi=1;speak('Do I…?',.55)}
+ const [cap,sta]=t<1.2?['I DO!','O opens into a universe.']:t<2.8?['The nail stays behind','Zeus pulls back his hand. His thumbnail is still inside.']:t<4?['DO I…?','Did he just add himself to the universe he made?']:t<5.4?['I DO … DO I?','Something small stands inside the new universe. Is it him?']:['I DO … DO I?','A shadow passes over Zeus.'];
+ $('cap').textContent=cap;$('status').textContent=sta;
+ render();
+ if(t<7.8)endRaf=requestAnimationFrame(tickEnd)}
+function stop(){playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ Play'}
+function run(start){stop();playing=true;$('play').textContent='Ⅱ Pause';const t0=performance.now();
+ const tick=now=>{if(!playing)return;const v=start+(now-t0)/95;setP(v,true);if(v<100)raf=requestAnimationFrame(tick);else stop()};raf=requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(playing)return stop();if(p>0&&p<100)return run(p);said={};setP(0);run(0)};
+$('reset').onclick=()=>{stop();said={};setP(0)};
+$('scrub').oninput=e=>{stop();setP(+e.target.value)};
+document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>{stop();setP(+b.dataset.p)});
+const pt=st.createSVGPoint(), toX=e=>{pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(st.getScreenCTM().inverse()).x};
+function pFor(x){let lo=40,hi=100;for(let k=0;k<30;k++){const m=(lo+hi)/2;layout(m).d<x?lo=m:hi=m}return lo}
+let grab=0;
+$('H').addEventListener('pointerdown',e=>{if(created)return;stop();drag=true;st.setPointerCapture(e.pointerId);if(p<40)setP(40);grab=toX(e)-layout(p).d;$('H').style.cursor='grabbing';e.preventDefault()});
+st.addEventListener('pointermove',e=>{if(!drag)return;const x=toX(e)-grab;setP(x>=566?100:pFor(x))});
+const end=()=>{if(!drag)return;drag=false;$('H').style.cursor='grab';render()};
+st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
+render();
+}
+</script>
+</body></html>
